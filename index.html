@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAULT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#index">Skip to the index</a>
+
+<header class="hero" id="top">
+  <div class="bgimg" id="bgimg" aria-hidden="true"></div>
+  <div class="net" id="net">
+    <h1 class="wordmark" aria-label="VAULT"><span aria-hidden="true">V</span><span aria-hidden="true">A</span><span aria-hidden="true">U</span><span aria-hidden="true">L</span><span aria-hidden="true">T</span></h1>
+    <canvas aria-hidden="true"></canvas>
+    <div class="nodes"></div>
+  </div>
+  <div class="intro">
+    <p class="count" id="count"></p>
+  </div>
+</header>
+
+<main>
+  <section id="index" aria-labelledby="h-ix">
+    <div class="ixbg" aria-hidden="true"></div>
+    <h2 class="ixtitle" id="h-ix">Index</h2>
+    <div class="ixbody">
+      <aside class="ixtools">
+        <label class="find"><span>Find a project</span>
+          <input type="search" id="q" placeholder="Name, word, host or tech" autocomplete="off"></label>
+        <div class="chips" id="hostChips" role="group" aria-label="Filter by hosting"></div>
+        <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div>
+        <p class="result" id="result" role="status"></p>
+      </aside>
+      <div class="ixmain"><ol class="record" id="entries"></ol><div class="more" id="more"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <h2>Keeping the vault</h2>
+    <p>Changes you make here are saved in this browser only (localStorage). They do not sync to other devices, and clearing site data erases them. Copy a backup after adding things you care about.</p>
+  </div>
+  <div class="tools">
+    <button type="button" class="btn" data-act="new">Add project</button>
+    <button type="button" class="btn ghost" data-act="backup">Back up or restore</button>
+  </div>
+</footer>
+
+<dialog id="book" aria-label="The full archive">
+  <div class="bk-bar">
+    <span class="info" id="bkInfo" role="status"></span>
+    <label class="bk-find"><input type="search" id="bkq" placeholder="Search the archive" aria-label="Search the archive" autocomplete="off"></label>
+    <button type="button" class="xbtn" data-close aria-label="Close the archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="bk-stage"><div class="bk-book" id="bkBook"><div class="bk-l" id="bkL"></div><div class="bk-r" id="bkR"></div>
+    <button type="button" class="orb prev" id="bkPrev" data-flip="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+    <button type="button" class="orb next" id="bkNext" data-flip="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></div></div>
+</dialog>
+
+<dialog id="inspect" aria-labelledby="insName"></dialog>
+
+<dialog id="editor" aria-labelledby="edTitle">
+  <form id="form" novalidate>
+    <header><h2 id="edTitle">Add project</h2><button type="button" class="btn ghost" data-close>Close</button></header>
+    <div class="fields">
+      <label class="wide">Project name (required)<input name="name" required></label>
+      <label class="wide">Live URL (required)<input name="url" type="url" placeholder="https://" required></label>
+      <label class="wide">Description<textarea name="description" rows="3"></textarea></label>
+      <label>Hosting platform<input name="host" list="hostList" placeholder="Detected from the URL" autocomplete="off"></label><datalist id="hostList"></datalist>
+      <label>Category<input name="category"></label>
+      <label class="wide">GitHub repository URL<input name="github" type="url" placeholder="https://github.com/"></label>
+      <label class="wide">Technology stack, separated by commas<input name="stack"></label>
+      <label>Year<input name="year" inputmode="numeric"></label>
+      <label>Status<input name="status"></label>
+      <label class="wide">Extra search keywords<input name="keywords"></label>
+      <label class="wide check"><input type="checkbox" name="pinned"> Pin to the front page and the network</label>
+    </div>
+    <p class="error" id="formError" role="alert"></p>
+    <div class="actions"><button class="btn" type="submit">Save project</button><button type="button" class="btn danger" id="del">Delete project</button></div>
+  </form>
+</dialog>
+
+<dialog id="backup" aria-labelledby="bkTitle">
+  <header><h2 id="bkTitle">Back up or restore</h2><button type="button" class="btn ghost" data-close>Close</button></header>
+  <p>This text is your whole collection. Copy it somewhere safe. To restore, paste a saved backup over it and choose Restore. To make your changes permanent on a deployed copy, replace the list in <code>projects.js</code> with it.</p>
+  <textarea id="json" rows="12" spellcheck="false" aria-label="Collection backup as JSON"></textarea>
+  <p class="error" id="jsonError" role="alert"></p>
+  <div class="actions"><button type="button" class="btn" id="copyJson">Copy backup</button><button type="button" class="btn ghost" id="restore">Restore from text</button><button type="button" class="btn danger" id="reset">Reset to original collection</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="projects.js"></script>
+<div class="glow" id="glow" popover="manual" aria-hidden="true"><canvas></canvas></div>
+<script src="network.js"></script>
+<script src="avatar.js"></script>
+<script src="app.js"></script>
+<script src="glow-cursor.js"></script>
+</body>
+</html>
